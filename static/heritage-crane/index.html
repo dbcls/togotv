@@ -1,0 +1,440 @@
+<title>クレーンを出動させた日</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;500&display=swap">
+
+<style>
+/* ── Design tokens: dark editorial × autumn palette ── */
+:root {
+  --bg:      #0e0c0a;
+  --bg2:     #1a1612;
+  --bg3:     #241e18;
+  --fg:      #f2e8d8;
+  --fg2:     #b09880;
+  --fg3:     #7a6a56;
+  --crimson: #c43828;
+  --amber:   #c8720e;
+  --gold:    #e8b84b;
+  --rule:    #2a241e;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:      #faf5ec;
+    --bg2:     #f0e8d8;
+    --bg3:     #e4d8c4;
+    --fg:      #1a1410;
+    --fg2:     #5a4830;
+    --fg3:     #8a7860;
+    --crimson: #b03020;
+    --amber:   #b86008;
+    --gold:    #c89028;
+    --rule:    #d8ccb8;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg:      #faf5ec;
+  --bg2:     #f0e8d8;
+  --bg3:     #e4d8c4;
+  --fg:      #1a1410;
+  --fg2:     #5a4830;
+  --fg3:     #8a7860;
+  --crimson: #b03020;
+  --amber:   #b86008;
+  --gold:    #c89028;
+  --rule:    #d8ccb8;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,8,6,.08) 0%,
+    rgba(10,8,6,.28) 40%,
+    rgba(10,8,6,.82) 80%,
+    var(--bg) 100%
+  );
+}
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 6rem max(28px, env(safe-area-inset-right, 0px)) 4rem max(28px, env(safe-area-inset-left, 0px));
+  max-width: 860px;
+}
+.hero__eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.hero__eyebrow::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.hero__h1 {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 8vw, 4.4rem);
+  line-height: 1.16;
+  color: #fff;
+  text-wrap: balance;
+  margin-bottom: 1.4rem;
+  letter-spacing: -.01em;
+}
+.hero__sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,.72);
+  max-width: 520px;
+  line-height: 1.8;
+}
+.hero__date {
+  margin-top: 2rem;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  color: rgba(255,255,255,.4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Article body ── */
+.article-body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3.5rem max(24px, env(safe-area-inset-right, 0px)) 7rem max(24px, env(safe-area-inset-left, 0px));
+}
+
+.lead {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.18rem;
+  line-height: 2.05;
+  color: var(--fg);
+  margin-bottom: 2.8rem;
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+p { margin-bottom: 1.6rem; color: var(--fg); }
+p strong { color: var(--fg); font-weight: 500; }
+
+h2 {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.55;
+  color: var(--fg);
+  margin: 3.4rem 0 1.2rem;
+  text-wrap: balance;
+}
+h2::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 3px;
+  background: var(--crimson);
+  margin-bottom: .8rem;
+  border-radius: 2px;
+}
+
+/* ── Pullquote ── */
+.pullquote {
+  margin: 2.8rem -1rem;
+  padding: 1.8rem 2rem 1.8rem 2.4rem;
+  border-left: 3px solid var(--crimson);
+  background: var(--bg2);
+  border-radius: 0 8px 8px 0;
+}
+.pullquote p {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.22rem;
+  line-height: 1.85;
+  color: var(--fg);
+  margin: 0;
+}
+
+/* ── Figures ── */
+.fig-wide {
+  width: calc(100% + 48px);
+  margin-left: -24px;
+  margin-right: -24px;
+  margin-top: 2.4rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.fig-wide img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  max-height: 68vh;
+}
+figcaption {
+  font-size: 12.5px;
+  color: var(--fg3);
+  margin-top: .55rem;
+  margin-bottom: 2.4rem;
+  line-height: 1.65;
+}
+
+.img-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 2.4rem 0;
+}
+.img-pair figure { margin: 0; }
+.img-pair img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+.img-pair figcaption { margin-top: .4rem; margin-bottom: 0; }
+
+/* ── Species cards ── */
+.species-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 2.6rem 0;
+}
+.species-card {
+  background: var(--bg2);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.species-card__img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.species-card__body { padding: 1.2rem 1.3rem 1.5rem; }
+.species-card__label {
+  font-size: 10.5px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: .4rem;
+  font-weight: 500;
+}
+.species-card__name-ja {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: .15rem;
+}
+.species-card__name-sci {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--fg3);
+  margin-bottom: .9rem;
+  display: block;
+}
+.species-card__desc {
+  font-size: 13.5px;
+  color: var(--fg2);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ── Info box ── */
+.infobox {
+  background: var(--bg3);
+  border-radius: 10px;
+  padding: 1.6rem 1.8rem;
+  margin: 2.6rem 0;
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+}
+.infobox__icon { font-size: 1.9rem; flex-shrink: 0; line-height: 1; margin-top: .05rem; }
+.infobox__title { font-weight: 500; margin-bottom: .4rem; color: var(--gold); font-size: 13.5px; letter-spacing: .05em; }
+.infobox__text { font-size: 13.5px; color: var(--fg2); line-height: 1.82; margin: 0; }
+
+/* ── Page links ── */
+.page-links {
+  margin: 2rem 0 .4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.4rem;
+}
+.page-link {
+  font-size: 13.5px;
+  color: var(--amber);
+  text-decoration: none;
+}
+.page-link:hover { text-decoration: underline; }
+
+/* ── Tags ── */
+.tags {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  font-size: 11.5px;
+  padding: .28rem .9rem;
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  color: var(--fg3);
+  letter-spacing: .05em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .fig-wide { width: 100%; margin-left: 0; margin-right: 0; }
+  .img-pair { grid-template-columns: 1fr; }
+  .img-pair img { height: 240px; }
+  .species-grid { grid-template-columns: 1fr; }
+  .pullquote { margin-left: 0; margin-right: 0; }
+  .hero__h1 { font-size: 2.2rem; }
+  .hero { min-height: 80vh; }
+}
+</style>
+
+<!-- Hero -->
+<section class="hero">
+  <img class="hero__img" src="img/1.jpg" alt="京都府立植物園にて高所作業車を使った標本採集">
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">Heritage Trees × TogoTV</p>
+    <h1 class="hero__h1">クレーンを<br>出動させた日</h1>
+    <p class="hero__sub">正確な植物図鑑イラストのために。京都府立植物園が高所作業車を出してくださった。</p>
+    <p class="hero__date">2026 — Kyoto Botanical Garden</p>
+  </div>
+</section>
+
+<!-- Article -->
+<main class="article-body">
+
+  <p class="lead">
+    「なぜ TogoTV がヘリテージツリーなのか」。答えは今も現在進行形で積み上げられている。その一つが、京都府立植物園との標本採集作戦だ。
+  </p>
+
+  <h2>届かない枝から始まる科学</h2>
+  <p>
+    植物図鑑のイラストを描くには、実物の葉・枝・果実が必要だ。ところが保存すべき大木の枝は、地上から手が届かない高さにある。写真を参照しながら描く方法もあるが、葉脈の走り方、質感、裏面の毛——写真が写しきれない情報が、精度の高いイラストには欠かせない。
+  </p>
+  <p>
+    そこで京都府立植物園にご協力から、すでに採集した標本の提供や、さらには園が所有する高所作業車を使い、紅葉の最盛期に合わせて<strong>ハナノキ</strong>と<strong>ランシンボク</strong>の枝を採取していただけることになった。
+  </p>
+
+  <div class="pullquote">
+    <p>「正確な標本なしには、正確なイラストは描けない。クレーンを出してでも手に入れる価値がある。」</p>
+  </div>
+
+  <figure>
+    <div class="fig-wide">
+      <img src="img/3.jpg" alt="高所作業車のブーム部分と紅葉のランシンボク">
+    </div>
+    <figcaption>京都府立植物園の高所作業車。ランシンボクの紅葉がすぐそこに見える。</figcaption>
+  </figure>
+
+  <h2>今回の採取種</h2>
+
+  <div class="species-grid">
+    <div class="species-card">
+      <img class="species-card__img" src="img/2.jpg" alt="ハナノキの紅葉した枝">
+      <div class="species-card__body">
+        <p class="species-card__label">Heritage Tree 採集種 01</p>
+        <p class="species-card__name-ja">ハナノキ</p>
+        <span class="species-card__name-sci">Acer pycnanthum K.Koch</span>
+        <p class="species-card__desc">日本固有の希少なカエデ科落葉高木。春の赤い花と秋の紅葉が美しい。東海地方の湿地に自生するが個体数は激減しており、絶滅危惧 II 類（環境省）に指定されている。</p>
+      </div>
+    </div>
+    <div class="species-card">
+      <img class="species-card__img" src="img/4.jpg" alt="ランシンボクの紅葉した複葉">
+      <div class="species-card__body">
+        <p class="species-card__label">Heritage Tree 採集種 02</p>
+        <p class="species-card__name-ja">ランシンボク</p>
+        <span class="species-card__name-sci">Toona sinensis (A.Juss.) M.Roem.</span>
+        <p class="species-card__desc">センダン科の落葉高木。羽状複葉が大きく広がり、秋には深い朱赤に染まる。中国原産で日本には江戸時代に渡来。一枚の葉のスケール感と葉脈の繊細さが印象的。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="img-pair">
+    <figure>
+      <img src="img/6.jpg" alt="ハナノキの樹全景：紅葉の始まった姿">
+      <figcaption>ハナノキの樹。植物園内で紅葉が進む姿。</figcaption>
+    </figure>
+    <figure>
+      <img src="img/5.jpg" alt="ランシンボクの樹全景：樹冠が深紅に染まる">
+      <figcaption>ランシンボクの樹。樹冠が鮮やかな朱赤に染まっている。</figcaption>
+    </figure>
+  </div>
+
+
+  <h2>これが「本気」の形</h2>
+  <p>
+    クレーン車の手配、安全管理の準備、園との調整——標本一組を手に入れるための手間は、想像以上に大きい。それでもこのプロセスを踏む理由は一つ。科学的に正しいイラストを作るためには、正しい観察対象が必要だからだ。
+  </p>
+  <p>
+    採取した標本をもとに、これから数ヶ月をかけてハナノキとランシンボクのイラスト制作に取り掛かる。秋の紅葉の色合いと葉の細部を丁寧に描き起こし、TogoTVのイラストギャラリーに加える予定だ。
+  </p>
+  <p>
+    Heritage Trees プロジェクトは「本気」の標本採集から始まる。その姿勢が、最終的に何百万人もの人が使うデータベースの質に直結する——私たちはそう信じている。
+  </p>
+
+  <nav class="page-links">
+    <a class="page-link" href="https://togotv.dbcls.jp/heritage-trees-why.html" target="_blank" rel="noopener">なぜ Heritage Trees × TogoTV なのか</a>
+    <a class="page-link" href="https://togotv.dbcls.jp/heritage-trees.html" target="_blank" rel="noopener">Heritage Trees プロジェクト</a>
+    <a class="page-link" href="https://togotv.dbcls.jp/" target="_blank" rel="noopener">TogoTV トップ</a>
+  </nav>
+
+  <div class="tags">
+    <span class="tag">Heritage Trees</span>
+    <span class="tag">ハナノキ</span>
+    <span class="tag">ランシンボク</span>
+    <span class="tag">京都府立植物園</span>
+    <span class="tag">標本採集</span>
+    <span class="tag">TogoTV</span>
+  </div>
+
+</main>
