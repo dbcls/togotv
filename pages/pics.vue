@@ -220,9 +220,11 @@
           >
             <span @click="selectPic(picture, $event)" v-if="is_edit_on" class="check_btn"></span>
             <img
-              :src="`https://dbarchive.biosciencedbc.jp/data/togo-pic/image/${picture.png}`"
+              :src="thumbUrl(picture.png)"
               :alt="$i18n.locale === 'en' && picture.name_en ? picture.name_en : picture.name"
               loading="lazy"
+              @error="useOriginalImage($event, picture.png)"
+              @load="$event.target.naturalWidth <= 1 && useOriginalImage($event, picture.png)"
             />
           </a>
           <div :class="['description_wrapper', $i18n.locale]">
@@ -540,9 +542,9 @@ export default Vue.extend({
                       tag.id.split('/').pop()
                     }.html" onClick="event.stopPropagation()">
                       <div class="title">
-                        <img src="https://dbarchive.biosciencedbc.jp/data/togo-pic/image/${
-                          tag.png
-                        }"/>
+                        <img src="${this.thumbUrl(tag.png)}" loading="lazy"
+                          onerror="this.onerror=null;this.onload=null;this.src='${this.originalUrl(tag.png)}'"
+                          onload="if(this.naturalWidth<=1)this.onerror()"/>
                         <p>${is_en && tag.name_en ? tag.name_en : tag.name}</p>
                       </div>
                       <p class="author">${this.removeTag(tag.author)}</p>
@@ -710,6 +712,24 @@ export default Vue.extend({
           return flag;
         });
       }
+    },
+    // ファイル名には ' ( ) • なども含まれるので、HTML 属性に埋め込んでも安全なように全てエンコードする
+    encodeFileName(name) {
+      return encodeURIComponent(name).replace(/['()!*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+    },
+    originalUrl(png) {
+      return `https://dbarchive.biosciencedbc.jp/data/togo-pic/image/${this.encodeFileName(png)}`;
+    },
+    // 一覧用サムネイル（scripts/make_thumbs.py が毎日 S3 の thumbs/ に生成）
+    thumbUrl(png) {
+      return `/thumbs/${this.encodeFileName(png.replace(/\.[^.]+$/, ".webp"))}`;
+    },
+    // サムネイル未生成（当日追加分・ローカル開発時）は元画像を表示する
+    useOriginalImage(event, png) {
+      const img = event.target;
+      if (img.dataset.fallback) return;
+      img.dataset.fallback = "1";
+      img.src = this.originalUrl(png);
     },
     removeTag(text) {
       if(text !== undefined) {

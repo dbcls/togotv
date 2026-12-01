@@ -37,6 +37,28 @@ jobs:
           name: db-update-result-${{ github.run_id }}
           path: update_result.txt
           retention-days: 7
+      # Togo picture gallery の一覧用サムネイル（新規画像の分だけ生成して S3 の thumbs/ に置く）
+      # 失敗してもサイトのデプロイは止めない（一覧は元画像にフォールバックする）
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate and upload thumbnails
+        continue-on-error: true
+        run: |
+          pip install --quiet "Pillow==12.*"
+          aws s3 ls "s3://$AWS_S3_BUCKET/thumbs/" > existing_thumbs.txt || true
+          # 1枚でも失敗するとスクリプトは失敗を返すが、成功した分は必ずアップロードする
+          rc=0
+          python3 scripts/make_thumbs.py --out thumbs_out --existing existing_thumbs.txt || rc=$?
+          aws s3 sync thumbs_out/ "s3://$AWS_S3_BUCKET/thumbs/" --acl public-read \
+            --content-type image/webp --cache-control "public, max-age=604800"
+          exit $rc
+        env:
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: "ap-northeast-1"
       - name: Setup node
         uses: actions/setup-node@v3
         with:
@@ -47,7 +69,7 @@ jobs:
         run: npm run generate
       - uses: jakejarvis/s3-sync-action@master
         with:
-          args: --acl public-read --follow-symlinks --delete
+          args: --acl public-read --follow-symlinks --delete --exclude "thumbs/*"
         env:
           AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
