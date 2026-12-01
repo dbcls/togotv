@@ -35,7 +35,7 @@
         v-if="extension_exist.ai"
         target="_blank"
         @click="controlDownload('ai')"
-        >AI<span>(Adobe Illustrator)</span></a
+        >{{ aiButtonLabel }}<span>{{ aiButtonSub }}</span></a
       >
       <a
         class="button mont bold"
@@ -115,6 +115,18 @@ export default Vue.extend({
       });
     }
   },
+  computed: {
+    aiButtonLabel() {
+      const ext = this._getAiExt()
+      if (ext === 'psd') return 'PSD'
+      return 'AI'
+    },
+    aiButtonSub() {
+      const ext = this._getAiExt()
+      if (ext === 'psd') return '(Adobe Photoshop)'
+      return '(Adobe Illustrator)'
+    },
+  },
   data() {
     return {
       extension_exist: {
@@ -131,6 +143,14 @@ export default Vue.extend({
     };
   },
   methods: {
+    _getAiExt() {
+      const filename = this.props.is_single_download
+        ? this.props.selected_pic && this.props.selected_pic.ai
+        : this.props.selected_pics && this.props.selected_pics.find(p => p.ai && p.ai !== '-') && this.props.selected_pics.find(p => p.ai && p.ai !== '-').ai
+      if (!filename || filename === '-') return 'ai'
+      const m = String(filename).match(/\.(\w+)$/)
+      return m ? m[1].toLowerCase() : 'ai'
+    },
     controlDownload(extension) {
       if (extension === "all") {
         let all_extensions = Object.keys(this.extension_exist);
