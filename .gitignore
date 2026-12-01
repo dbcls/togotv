@@ -208,3 +208,6 @@ npm-debug.log*
 
 # Claude Code のローカル設定（個人の許可設定を含む）
 .claude/settings.local.json
+
+# セキュリティ対応記録（ローカルのみ）
+security_remediation_log.md
