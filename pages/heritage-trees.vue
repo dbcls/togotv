@@ -150,7 +150,7 @@ export default Vue.extend({
       activeSeason: null,
       seasons: [
         { id: 'spring', title: '春', subtitle: 'Spring', comingSoon: 'ht_coming_spring', images: [] },
-        { id: 'summer', title: '夏', subtitle: 'Summer', comingSoon: 'ht_coming_summer', images: [] },
+        { id: 'summer', title: '夏', subtitle: 'Summer', comingSoon: null, images: [] },
         { id: 'autumn', title: '秋', subtitle: 'Autumn', comingSoon: 'ht_coming_autumn', images: [] },
         { id: 'winter', title: '冬', subtitle: 'Winter', comingSoon: null, images: [] }
       ],
