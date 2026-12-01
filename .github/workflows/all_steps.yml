@@ -38,12 +38,14 @@ jobs:
           path: update_result.txt
           retention-days: 7
       # Togo picture gallery の一覧用サムネイル（新規画像の分だけ生成して S3 の thumbs/ に置く）
-      # 失敗してもサイトのデプロイは止めない（一覧は元画像にフォールバックする）
+      # 失敗してもサイトのデプロイは止めない（一覧は元画像にフォールバックする）。
+      # 1枚でも失敗した場合は、デプロイ完了後に最後のステップで実行全体を ✗ にする。
       - name: Setup python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Generate and upload thumbnails
+        id: thumbs
         continue-on-error: true
         run: |
           pip install --quiet "Pillow==12.*"
@@ -76,3 +78,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: "ap-northeast-1"
           SOURCE_DIR: "togotv"
+      - name: サムネイル生成の失敗を通知
+        if: steps.thumbs.outcome == 'failure'
+        run: |
+          echo "::error title=サムネイル生成に失敗したファイルがあります::サイトのデプロイは完了しています。失敗したファイル名と理由は「Generate and upload thumbnails」のログ、または実行結果の Summary を確認してください。"
+          exit 1
