@@ -286,8 +286,9 @@ export default Vue.extend({
     Object.keys(this.facets).forEach(key => {
       // タグは英語ページでは other_tags_en を引く（分類は API 側が未対応）
       const field = key === "other_tags" ? this.tagFacetField : key;
+      // size を指定しないと API が上位25件しか返さず、画像の少ない作者やタグが欠ける
       axios
-        .get(`https://togotv-api.dbcls.jp/api/facets/${field}?target=pictures`)
+        .get(`https://togotv-api.dbcls.jp/api/facets/${field}?target=pictures&size=1000`)
         .then(data => {
           data.data.facets = data.data.facets.filter(facet => {
             return facet.key !== "";
