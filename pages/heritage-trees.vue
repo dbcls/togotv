@@ -26,6 +26,12 @@
           <nuxt-link :to="localePath('/heritage-trees-why.html')" class="why_link tsukushi">
             Why Heritage Trees × TogoTV?
           </nuxt-link>
+          <a href="/heritage-crane/" target="_blank" rel="noopener" class="crane_link tsukushi">
+            ヘリテージプロジェクトの本気
+          </a>
+          <p class="crane_credit mont">
+            Illustrated by <a href="https://www.michiko.kakitani.jp" target="_blank" rel="noopener">Michiko Kakitani</a> · Supervised by Kyoto Botanical Garden
+          </p>
         </div>
       </div>
 
@@ -123,6 +129,7 @@
       ></iframe>
     </div>
   </div>
+
 </div>
 </template>
 
@@ -514,6 +521,30 @@ export default Vue.extend({
       font-size: clamp(12px, 3vw, 20px)
       color: rgba(26, 74, 46, 0.6)
       margin: 0 0 20px 0
+    > .crane_credit
+      margin: 6px 0 0 0
+      font-size: 12px
+      color: rgba(26, 74, 46, 0.6)
+      > a
+        color: rgba(26, 74, 46, 0.8)
+        text-decoration: underline
+        &:hover
+          color: #2d7a4a
+
+    > .crane_link
+      display: block
+      margin-top: 12px
+      font-size: 18px
+      font-weight: bold
+      color: #1a4a2e
+      text-decoration: none
+      border-bottom: 2px solid rgba(26, 74, 46, 0.35)
+      padding-bottom: 2px
+      transition: color 0.2s ease, border-color 0.2s ease
+      &:hover
+        color: #2d7a4a
+        border-bottom-color: #2d7a4a
+
     > .why_link
       display: inline-block
       font-size: 18px

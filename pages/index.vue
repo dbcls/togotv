@@ -32,6 +32,7 @@
               <span v-if="news.is_new" class="news_badge">New!</span>
               <span class="news_date">{{ news.date }}</span>
               <nuxt-link v-if="news.to" :to="localePath(news.to)">{{ $i18n.locale === 'en' ? news.en : news.ja }}</nuxt-link>
+              <a v-else-if="news.href" :href="news.href" target="_blank" rel="noopener">{{ $i18n.locale === 'en' ? news.en : news.ja }}</a>
               <i18n v-else-if="news.cite" path="togopic_used_in" tag="span">
                 <template v-slot:paper>
                   <a :href="news.cite.href" target="_blank" rel="noopener noreferrer">{{ news.cite.authors }} <em>{{ news.cite.journal }}</em>{{ $i18n.locale === 'en' ? news.cite.suffix_en : news.cite.suffix }}</a>
@@ -193,6 +194,13 @@ export default Vue.extend({
       //   to   … サイト内リンク（ja / en に本文を書く）
       //   cite … 論文引用（本文は togopic_used_in で組み立てる）
       news_items: [
+        {
+          date: '2026.12.3',
+          is_new: true,
+          href: '/heritage-crane/',
+          ja: 'ヘリテージプロジェクトの本気——高所作業車を出動させた日',
+          en: 'Heritage Project in Earnest — The Day We Deployed the Aerial Work Vehicle',
+        },
         {
           date: '2026.11.26',
           is_new: true,
